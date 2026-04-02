@@ -1,0 +1,299 @@
+<!doctype html>
+<!-- 
+    DOCTYPE обязательно указывает браузеру, что это HTML5 документ
+    Без него может включиться "quirks mode" (режим совместимости)
+-->
+<html lang="ru">
+  <!-- 
+    lang="ru" - указывает язык документа, важно для:
+    - скринридеров (для незрячих)
+    - проверки орфографии
+    - SEO (поисковая оптимизация)
+-->
+  <head>
+    <!-- 
+        META-теги - служебная информация о документе
+        Всегда должны быть в <head> до <title>
+    -->
+    <meta charset="UTF-8" />
+    <!-- 
+        charset="UTF-8" - кодировка документа
+        Обязательно для корректного отображения кириллицы
+        Должен быть первым в <head>
+    -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 
+        viewport - настройка отображения на мобильных устройствах
+        width=device-width - ширина равна ширине экрана
+        initial-scale=1.0 - начальный масштаб 100%
+        Без этого тега мобильные браузеры будут масштабировать страницу
+    -->
+
+    <title>Управление поставщиками строительных материалов</title>
+    <!-- 
+        title - заголовок вкладки браузера
+        Также используется:
+        - в истории браузера
+        - в закладках
+        - для SEO (поисковой выдачи)
+    -->
+
+    <!-- Подключение CSS файла -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- 
+        rel="stylesheet" - указывает, что это таблица стилей
+        href - путь к файлу (относительный)
+    -->
+  </head>
+  <body>
+    <!-- 
+        body - видимая часть документа
+        Все содержимое страницы находится здесь
+    -->
+
+    <div class="container">
+      <!-- 
+            <div> - блочный элемент, контейнер для группировки
+            class="container" - CSS класс для стилизации
+            Классы можно повторять на разных элементах
+        -->
+
+      <!-- ============================================ -->
+      <!-- ШАПКА САЙТА (header)                         -->
+      <!-- ============================================ -->
+      <header>
+        <div class="header-content">
+          <div>
+            <h1>📦 Управление поставщиками строительных материалов</h1>
+            <p class="subtitle">База данных поставщиков и производителей</p>
+          </div>
+          <div id="userInfo" class="user-info" style="display: none">
+            <span id="userName"></span>
+            <button id="logoutBtn" class="btn-logout">🚪 Выйти</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ============================================ -->
+      <!-- НАВИГАЦИЯ (вкладки)                          -->
+      <!-- ============================================ -->
+      <div class="tabs">
+        <!-- 
+                data-атрибуты хранят идентификатор вкладки
+                Преимущества: не влияют на отображение, легко читаются в JavaScript
+            -->
+        <button class="tab-btn active" data-tab="companies">🏢 Компании</button>
+        <button class="tab-btn" data-tab="materials">📦 Материалы</button>
+        <button class="tab-btn" data-tab="contacts">👥 Контакты</button>
+        <button class="tab-btn" data-tab="search">🔍 Поиск</button>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- ВКЛАДКА: КОМПАНИИ                             -->
+      <!-- ============================================ -->
+      <div id="companies" class="tab-content active">
+        <!-- 
+                id="companies" - уникальный идентификатор
+                class="tab-content" - общий класс для всех вкладок
+                class="active" - активная вкладка (видимая)
+            -->
+
+        <div class="toolbar">
+          <!-- Панель инструментов с кнопками -->
+          <button id="addCompanyBtn" class="btn btn-primary">
+            ➕ Добавить компанию
+          </button>
+
+          <input
+            type="text"
+            id="searchCompanies"
+            placeholder="🔍 Поиск по компаниям..."
+            class="search-input"
+          />
+          <!-- 
+                    placeholder - текст-подсказка внутри поля
+                    Принимает значение, пока поле пустое
+                -->
+        </div>
+
+        <div id="companiesList" class="card-grid">
+          <!-- 
+                    card-grid - сетка для карточек
+                    Сюда JavaScript будет динамически добавлять карточки компаний
+                -->
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- ВКЛАДКА: МАТЕРИАЛЫ                            -->
+      <!-- ============================================ -->
+      <div id="materials" class="tab-content">
+        <div class="toolbar">
+          <button id="addMaterialBtn" class="btn btn-primary">
+            ➕ Добавить материал
+          </button>
+          <button id="addCategoryBtn" class="btn btn-secondary">
+            📁 Добавить категорию
+          </button>
+          <!-- 
+                    btn-secondary - вторичная кнопка (зеленая)
+                    Используется для вспомогательных действий
+                -->
+        </div>
+        <div id="materialsList" class="tree-view">
+          <!-- tree-view - древовидное представление для иерархии материалов -->
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- ВКЛАДКА: КОНТАКТЫ                             -->
+      <!-- ============================================ -->
+      <div id="contacts" class="tab-content">
+        <div class="toolbar">
+          <button id="addContactBtn" class="btn btn-primary">
+            ➕ Добавить контакт
+          </button>
+          <input
+            type="text"
+            id="searchContacts"
+            placeholder="🔍 Поиск по контактам..."
+            class="search-input"
+          />
+        </div>
+        <div id="contactsList" class="card-grid"></div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- ВКЛАДКА: ПОИСК                                -->
+      <!-- ============================================ -->
+      <div id="search" class="tab-content">
+        <div class="search-panel">
+          <div class="search-filters">
+            <input
+              type="text"
+              id="searchMaterials"
+              placeholder="🔍 Материалы (через запятую)"
+              class="search-input"
+            />
+            <!-- placeholder с примером формата ввода -->
+
+            <input
+              type="text"
+              id="searchRegion"
+              placeholder="📍 Регион"
+              class="search-input"
+            />
+
+            <select id="supplierType" class="search-select">
+              <!-- 
+                            <select> - выпадающий список
+                            <option> - варианты выбора
+                        -->
+              <option value="">Все типы</option>
+              <option value="producer">Только производители</option>
+              <option value="distributor">Только поставщики</option>
+            </select>
+
+            <button id="doSearch" class="btn btn-primary">
+              🔍 Найти поставщиков
+            </button>
+          </div>
+          <div id="searchResults" class="results-list"></div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- МОДАЛЬНОЕ ОКНО (основное)                     -->
+      <!-- ============================================ -->
+      <div id="modal" class="modal">
+        <!-- 
+                modal - затемненный фон (overlay)
+                Изначально скрыт (display: none в CSS)
+                Появляется при открытии формы
+            -->
+        <div class="modal-content">
+          <!-- modal-content - белая карточка поверх фона -->
+          <span class="close">&times;</span>
+          <!-- 
+                    &times; - HTML-сущность для символа × (крестик)
+                    HTML-сущности нужны для символов, которых нет на клавиатуре
+                -->
+          <div id="modalBody"></div>
+          <!-- Сюда JavaScript загружает содержимое формы -->
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- МОДАЛЬНОЕ ОКНО АУТЕНТИФИКАЦИИ                 -->
+      <!-- ============================================ -->
+      <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+          <span class="close" id="closeAuthModal">&times;</span>
+
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Вход</button>
+            <!-- <button class="auth-tab" data-tab="register">Регистрация</button> -->
+          </div>
+
+          <!-- Форма входа -->
+          <div id="loginForm" class="auth-form active">
+            <h3>Вход в систему</h3>
+            <div class="form-group">
+              <label>Имя пользователя</label>
+              <input type="text" id="loginUsername" placeholder="admin" />
+            </div>
+            <div class="form-group">
+              <label>Пароль</label>
+              <input type="password" id="loginPassword" placeholder="******" />
+            </div>
+            <button id="loginBtn" class="btn btn-primary">Войти</button>
+            <div id="loginError" class="auth-error"></div>
+          </div>
+
+          <!-- Форма регистрации (только для админа) -->
+          <!-- <div id="registerForm" class="auth-form">
+            <h3>Регистрация нового пользователя</h3>
+            <div class="form-group">
+              <label>Имя пользователя</label>
+              <input type="text" id="regUsername" placeholder="newuser" />
+            </div>
+            <div class="form-group">
+              <label>Пароль (мин. 6 символов)</label>
+              <input type="password" id="regPassword" />
+            </div>
+            <div class="form-group">
+              <label>ФИО</label>
+              <input
+                type="text"
+                id="regFullName"
+                placeholder="Иванов Иван Иванович"
+              />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input
+                type="email"
+                id="regEmail"
+                placeholder="user@example.com"
+              />
+            </div>
+            <button id="registerBtn" class="btn btn-primary">
+              Зарегистрировать
+            </button>
+            <div id="registerError" class="auth-error"></div>
+          </div> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Подключение JavaScript в конце body -->
+    <script src="app.js"></script>
+    <!-- 
+        Почему в конце body?
+        1. HTML загружается и отображается быстрее
+        2. JavaScript не блокирует отрисовку страницы
+        3. Гарантия, что все DOM-элементы уже существуют
+    -->
+  </body>
+</html>
